@@ -1,0 +1,104 @@
+@model ContactMessage
+@inject Microsoft.Extensions.Localization.IStringLocalizer<PoliceMitraBlog.Resources.SharedResource> L
+
+@{
+    ViewData["Title"] = L["ContactUs"].Value;
+}
+
+<div class="row g-4 mt-2">
+    <!-- Contact Form -->
+    <div class="col-lg-7">
+        <div class="form-card animate-in">
+            <div class="form-card-header">
+                <h4><i class="bi bi-envelope me-2"></i>आमच्याशी संपर्क साधा</h4>
+            </div>
+            <div class="form-card-body">
+                @if (TempData["ContactSuccess"] is string successMsg)
+                {
+                    <div class="alert alert-success d-flex align-items-center gap-2">
+                        <i class="bi bi-check-circle-fill fs-5"></i>
+                        <div>@successMsg</div>
+                    </div>
+                }
+
+                <form asp-action="Index" method="post">
+                    <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+                    <div class="row g-3">
+                        <div class="col-md-6">
+                            <label asp-for="Name" class="form-label fw-semibold"></label>
+                            <input asp-for="Name" class="form-control" placeholder="तुमचे पूर्ण नाव" />
+                            <span asp-validation-for="Name" class="text-danger small"></span>
+                        </div>
+                        <div class="col-md-6">
+                            <label asp-for="Email" class="form-label fw-semibold"></label>
+                            <input asp-for="Email" class="form-control" placeholder="example@email.com" />
+                            <span asp-validation-for="Email" class="text-danger small"></span>
+                        </div>
+                    </div>
+
+                    <div class="mb-3 mt-3">
+                        <label asp-for="Subject" class="form-label fw-semibold"></label>
+                        <input asp-for="Subject" class="form-control" placeholder="विषय लिहा" />
+                        <span asp-validation-for="Subject" class="text-danger small"></span>
+                    </div>
+
+                    <div class="mb-3">
+                        <label asp-for="Message" class="form-label fw-semibold"></label>
+                        <textarea asp-for="Message" class="form-control" rows="6" placeholder="तुमचा संदेश लिहा..."></textarea>
+                        <span asp-validation-for="Message" class="text-danger small"></span>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary">
+                        <i class="bi bi-send me-1"></i>संदेश पाठवा
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Contact Info Sidebar -->
+    <div class="col-lg-5">
+        <div class="author-sidebar animate-in mb-4">
+            <h6 class="fw-bold mb-3" style="color: var(--pm-navy);">
+                <i class="bi bi-info-circle me-1"></i>संपर्क माहिती
+            </h6>
+            <ul class="list-unstyled mb-0" style="font-size: 0.9rem;">
+                <li class="mb-3">
+                    <i class="bi bi-envelope-fill text-primary me-2"></i>
+                    <strong>ईमेल:</strong> info&#64;policemitra.in
+                </li>
+                <li class="mb-3">
+                    <i class="bi bi-globe text-primary me-2"></i>
+                    <strong>वेबसाइट:</strong> www.policemitra.in
+                </li>
+                <li class="mb-3">
+                    <i class="bi bi-telephone-fill text-danger me-2"></i>
+                    <strong>पोलीस हेल्पलाइन:</strong> 100
+                </li>
+                <li class="mb-3">
+                    <i class="bi bi-shield-fill-check text-primary me-2"></i>
+                    <strong>सायबर हेल्पलाइन:</strong> 1930
+                </li>
+                <li>
+                    <i class="bi bi-exclamation-triangle-fill text-warning me-2"></i>
+                    <strong>आपत्कालीन:</strong> 112
+                </li>
+            </ul>
+        </div>
+
+        <div class="tips-card animate-in">
+            <h6><i class="bi bi-lightbulb me-1"></i>टीप</h6>
+            <p style="font-size: 0.85rem; margin-bottom: 0;">
+                तातडीच्या परिस्थितीत कृपया 112 वर कॉल करा.
+                सायबर गुन्ह्यांची तक्रार करण्यासाठी
+                <a href="https://cybercrime.gov.in" target="_blank" rel="noopener">cybercrime.gov.in</a>
+                वर भेट द्या.
+            </p>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{ await Html.RenderPartialAsync("_ValidationScriptsPartial"); }
+}

@@ -1,0 +1,123 @@
+@model Post
+@inject Microsoft.Extensions.Localization.IStringLocalizer<PoliceMitraBlog.Resources.SharedResource> L
+
+@{
+    ViewData["Title"] = L["EditPost"].Value;
+}
+
+<nav aria-label="breadcrumb" class="mb-3">
+    <ol class="breadcrumb">
+        <li class="breadcrumb-item"><a asp-action="Index"><i class="bi bi-speedometer2 me-1"></i>@L["Admin"]</a></li>
+        <li class="breadcrumb-item"><a asp-action="Posts">@L["AllPosts"]</a></li>
+        <li class="breadcrumb-item active" aria-current="page">@L["EditPost"]</li>
+    </ol>
+</nav>
+
+<div class="row g-4">
+    <div class="col-lg-8">
+        <div class="form-card animate-in">
+            <div class="form-card-header">
+                <h4><i class="bi bi-pencil-square me-2"></i>@L["EditPost"]</h4>
+            </div>
+            <div class="form-card-body">
+                <form asp-action="Edit" method="post" enctype="multipart/form-data">
+                    <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+                    <input type="hidden" asp-for="Id" />
+                    <input type="hidden" asp-for="CreatedDate" />
+
+                    <div class="mb-3">
+                        <label asp-for="Title" class="form-label fw-semibold"></label>
+                        <input asp-for="Title" class="form-control" />
+                        <span asp-validation-for="Title" class="text-danger small"></span>
+                    </div>
+
+                    <div class="mb-3">
+                        <label asp-for="Content" class="form-label fw-semibold"></label>
+                        <textarea asp-for="Content" id="tinymce-editor" class="form-control" rows="12"></textarea>
+                        <span asp-validation-for="Content" class="text-danger small"></span>
+                    </div>
+
+                    <div class="mb-3">
+                        <label asp-for="MetaDescription" class="form-label fw-semibold"></label>
+                        <textarea asp-for="MetaDescription" class="form-control" rows="2" placeholder="@L["MetaDescPlaceholder"]"></textarea>
+                    </div>
+
+                    <div class="row g-3">
+                        <div class="col-md-6">
+                            <label asp-for="Author" class="form-label fw-semibold"></label>
+                            <input asp-for="Author" class="form-control" />
+                            <span asp-validation-for="Author" class="text-danger small"></span>
+                        </div>
+                        <div class="col-md-6">
+                            <label asp-for="CategoryId" class="form-label fw-semibold"></label>
+                            <select asp-for="CategoryId" asp-items="@(ViewBag.Categories as SelectList)" class="form-select">
+                                <option value="">@L["SelectCategory"]</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="mb-3 mt-3">
+                        <label class="form-label fw-semibold">
+                            <i class="bi bi-image me-1"></i>@L["FeaturedImage"]
+                        </label>
+                        @if (!string.IsNullOrWhiteSpace(Model.ImagePath))
+                        {
+                            <div class="mb-2 p-2 border rounded d-flex align-items-center gap-3">
+                                <img src="@Model.ImagePath" alt="Current image" style="max-height: 80px; border-radius: 6px;" />
+                                <div>
+                                    <span class="text-muted small">@L["CurrentImage"]</span>
+                                    <div class="form-check mt-1">
+                                        <input type="checkbox" name="removeImage" value="true" class="form-check-input" id="removeImage" />
+                                        <label class="form-check-label small text-danger" for="removeImage">@L["RemoveImage"]</label>
+                                    </div>
+                                </div>
+                            </div>
+                        }
+                        <input type="file" name="featuredImage" class="form-control" accept=".jpg,.jpeg,.png,.webp,.gif" />
+                        <small class="text-muted">@L["MaxFileSize"] @L["NewImageNote"]</small>
+                    </div>
+
+                    <hr class="my-4" />
+
+                    <div class="d-flex gap-2">
+                        <button type="submit" class="btn btn-primary">
+                            <i class="bi bi-check-circle me-1"></i>@L["Update"]
+                        </button>
+                        <a asp-action="Posts" class="btn btn-outline-secondary">
+                            <i class="bi bi-x-lg me-1"></i>@L["Cancel"]
+                        </a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-lg-4">
+        <div class="tips-card animate-in">
+            <h6><i class="bi bi-info-circle me-1"></i>@L["EditNotes"]</h6>
+            <ul>
+                <li>बदल केल्यानंतर अपडेट बटण दाबा</li>
+                <li>शीर्षक बदलल्यास Slug (URL) ऑटो-अपडेट होतो</li>
+                <li>मजकुरात कायदेशीर संदर्भ तपासा</li>
+                <li>प्रकाशन तारीख बदलली जाणार नाही</li>
+                <li>नवीन चित्र अपलोड करता जुने ऑटो-डिलीट होते</li>
+            </ul>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{ await Html.RenderPartialAsync("_ValidationScriptsPartial"); }
+    <script src="https://cdn.tiny.cloud/1/no-api-key/tinymce/6/tinymce.min.js" referrerpolicy="origin"></script>
+    <script>
+        tinymce.init({
+            selector: '#tinymce-editor',
+            plugins: 'lists link image table code wordcount',
+            toolbar: 'undo redo | blocks | bold italic underline | alignleft aligncenter alignright | bullist numlist | link image table | code',
+            menubar: false,
+            height: 400,
+            content_style: 'body { font-family: "Noto Sans Devanagari", sans-serif; font-size: 15px; }'
+        });
+    </script>
+}

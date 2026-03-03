@@ -1,0 +1,22 @@
+# SQLite database files
+PoliceMitraBlog/Data/*.db
+PoliceMitraBlog/Data/*.db-shm
+PoliceMitraBlog/Data/*.db-wal
+
+# Backup files
+PoliceMitraBlog/Backups/
+
+# DataProtection keys
+PoliceMitraBlog/DataProtection-Keys/
+
+# Build artifacts
+**/bin/
+**/obj/
+
+# User-specific files
+*.user
+*.suo
+.vs/
+
+# Publish output
+**/publish/

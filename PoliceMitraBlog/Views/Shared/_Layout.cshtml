@@ -1,0 +1,282 @@
+﻿@inject IConfiguration Configuration
+@inject Microsoft.Extensions.Localization.IStringLocalizer<PoliceMitraBlog.Resources.SharedResource> L
+@{
+    var canonicalUrl = $"{Context.Request.Scheme}://{Context.Request.Host}{Context.Request.Path}";
+    var siteUrl = Configuration["SiteSettings:SiteUrl"] ?? canonicalUrl;
+    var metaTitle = (ViewData["MetaTitle"] ?? ViewData["Title"])?.ToString() ?? L["SiteName"].Value;
+    var metaDesc = ViewData["MetaDescription"] as string
+        ?? L["SiteDescription"].Value;
+    var ogImage = ViewData["OgImage"] as string
+        ?? $"{siteUrl}/images/og-default.png";
+    var currentCulture = System.Globalization.CultureInfo.CurrentUICulture.TwoLetterISOLanguageName;
+    var langCode = currentCulture == "en" ? "en" : "mr";
+}
+<!DOCTYPE html>
+<html lang="@langCode">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@metaTitle - @L["SiteName"]</title>
+    <meta name="description" content="@metaDesc" />
+    <meta name="robots" content="index, follow" />
+    <link rel="canonical" href="@canonicalUrl" />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="@(ViewData["OgType"] ?? "website")" />
+    <meta property="og:title" content="@metaTitle" />
+    <meta property="og:description" content="@metaDesc" />
+    <meta property="og:url" content="@canonicalUrl" />
+    <meta property="og:image" content="@ogImage" />
+    <meta property="og:site_name" content="@L["SiteName"]" />
+    <meta property="og:locale" content="@(langCode == "mr" ? "mr_IN" : "en_US")" />
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="@metaTitle" />
+    <meta name="twitter:description" content="@metaDesc" />
+    <meta name="twitter:image" content="@ogImage" />
+
+    <script type="importmap"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/PoliceMitraBlog.styles.css" asp-append-version="true" />
+
+    @{
+        var gaTrackingId = Configuration["GoogleAnalytics:TrackingId"];
+    }
+    @if (!string.IsNullOrWhiteSpace(gaTrackingId) && gaTrackingId != "G-XXXXXXXXXX")
+    {
+        <script async src="https://www.googletagmanager.com/gtag/js?id=@gaTrackingId"></script>
+        <script>
+            window.dataLayer = window.dataLayer || [];
+            function gtag(){dataLayer.push(arguments);}
+            gtag('js', new Date());
+            gtag('config', '@gaTrackingId');
+        </script>
+    }
+
+    <!-- JSON-LD Organization -->
+    <script type="application/ld+json">
+    {
+        "@@context": "https://schema.org",
+        "@@type": "Organization",
+        "name": "@L["SiteName"]",
+        "url": "@siteUrl",
+        "logo": "@siteUrl/images/logo.png",
+        "contactPoint": {
+            "@@type": "ContactPoint",
+            "telephone": "112",
+            "contactType": "emergency"
+        }
+    }
+    </script>
+
+    @await RenderSectionAsync("Head", required: false)
+</head>
+<body>
+    <!-- Top info bar -->
+    <div class="top-bar">
+        <div class="container d-flex justify-content-between align-items-center">
+            <div>
+                <i class="bi bi-telephone-fill me-1"></i> @L["Helpline112"] &nbsp;|&nbsp;
+                <i class="bi bi-shield-fill-check me-1"></i> @L["CyberHelpline1930"]
+            </div>
+            <div class="d-none d-md-block">
+                <i class="bi bi-geo-alt-fill me-1"></i> @L["MaharashtraPolice"]
+            </div>
+        </div>
+    </div>
+
+    <!-- Main navigation -->
+    <header class="sticky-top">
+        <nav class="navbar navbar-expand-lg navbar-dark main-navbar">
+            <div class="container">
+                <a class="navbar-brand d-flex align-items-center gap-2" asp-controller="Home" asp-action="Index">
+                    <span class="brand-icon">
+                        <i class="bi bi-shield-shaded"></i>
+                    </span>
+                    <span>
+                        <strong class="d-block brand-title">@L["SiteName"]</strong>
+                        <small class="brand-subtitle">@L["SiteTagline"]</small>
+                    </span>
+                </a>
+                <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav"
+                        aria-controls="mainNav" aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="mainNav">
+                    <ul class="navbar-nav mx-auto gap-1">
+                        <li class="nav-item">
+                            <a class="nav-link px-3" asp-controller="Home" asp-action="Index">
+                                <i class="bi bi-house-door me-1"></i>@L["Home"]
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link px-3" asp-controller="Home" asp-action="Index" asp-route-searchQuery="सायबर">
+                                <i class="bi bi-cpu me-1"></i>@L["CyberAwareness"]
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link px-3" asp-controller="Home" asp-action="Index" asp-route-searchQuery="कायदा">
+                                <i class="bi bi-book me-1"></i>@L["Laws"]
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link px-3" asp-controller="Home" asp-action="Index" asp-route-searchQuery="FIR">
+                                <i class="bi bi-file-earmark-text me-1"></i>@L["FIRGuide"]
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link px-3" asp-controller="Contact" asp-action="Index">
+                                <i class="bi bi-envelope me-1"></i>@L["Contact"]
+                            </a>
+                        </li>
+                        @if (User.IsInRole("Admin"))
+                        {
+                            <li class="nav-item">
+                                <a class="nav-link px-3" asp-controller="Admin" asp-action="Index">
+                                    <i class="bi bi-gear me-1"></i>@L["Admin"]
+                                </a>
+                            </li>
+                        }
+                    </ul>
+                    <div class="d-flex align-items-center gap-2">
+                        <!-- Language Switcher -->
+                        <div class="dropdown">
+                            <button class="btn btn-outline-light btn-sm dropdown-toggle" type="button"
+                                    data-bs-toggle="dropdown" aria-expanded="false" title="@L["Language"]">
+                                <i class="bi bi-translate me-1"></i>@(langCode == "mr" ? "मराठी" : "EN")
+                            </button>
+                            <ul class="dropdown-menu dropdown-menu-end">
+                                <li>
+                                    <a class="dropdown-item @(langCode == "mr" ? "active" : "")"
+                                       asp-controller="Language" asp-action="Set" asp-route-culture="mr"
+                                       asp-route-returnUrl="@Context.Request.Path">
+                                        🇮🇳 मराठी
+                                    </a>
+                                </li>
+                                <li>
+                                    <a class="dropdown-item @(langCode == "en" ? "active" : "")"
+                                       asp-controller="Language" asp-action="Set" asp-route-culture="en"
+                                       asp-route-returnUrl="@Context.Request.Path">
+                                        🇬🇧 English
+                                    </a>
+                                </li>
+                            </ul>
+                        </div>
+
+                        <form asp-controller="Home" asp-action="Index" method="get" class="d-flex search-form">
+                            <div class="input-group input-group-sm">
+                                <input class="form-control" type="search" name="searchQuery"
+                                       value="@ViewData["CurrentSearch"]" placeholder="@L["Search"]" aria-label="Search" />
+                                <button class="btn btn-search" type="submit">
+                                    <i class="bi bi-search"></i>
+                                </button>
+                            </div>
+                        </form>
+                        @if (User.Identity?.IsAuthenticated == true)
+                        {
+                            <form asp-controller="Account" asp-action="Logout" method="post" class="d-inline">
+                                <button type="submit" class="btn btn-outline-light btn-sm" title="Logout">
+                                    <i class="bi bi-box-arrow-right"></i>
+                                </button>
+                            </form>
+                        }
+                        else
+                        {
+                            <a asp-controller="Account" asp-action="Login" class="btn btn-outline-light btn-sm" title="Admin Login">
+                                <i class="bi bi-box-arrow-in-right"></i>
+                            </a>
+                        }
+                    </div>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Main content -->
+    <div class="container py-4">
+        <main role="main" class="pb-3">
+            @RenderBody()
+        </main>
+    </div>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+        <div class="container">
+            <div class="row gy-4">
+                <div class="col-lg-4">
+                    <h5 class="footer-brand">
+                        <i class="bi bi-shield-shaded me-2"></i>@L["SiteName"]
+                    </h5>
+                    <p class="footer-desc">
+                        @L["SiteDescription"]
+                    </p>
+                </div>
+                <div class="col-lg-2 col-md-4">
+                    <h6 class="footer-heading">@L["Guidance"]</h6>
+                    <ul class="footer-links">
+                        <li><a asp-controller="Home" asp-action="Index" asp-route-searchQuery="सायबर">@L["CyberAwareness"]</a></li>
+                        <li><a asp-controller="Home" asp-action="Index" asp-route-searchQuery="कायदा">@L["Laws"]</a></li>
+                        <li><a asp-controller="Home" asp-action="Index" asp-route-searchQuery="FIR">@L["FIRGuide"]</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-3 col-md-4">
+                    <h6 class="footer-heading">@L["ImportantNumbers"]</h6>
+                    <ul class="footer-links">
+                        <li><i class="bi bi-telephone me-2"></i>@L["Police"]: 100</li>
+                        <li><i class="bi bi-phone me-2"></i>@L["Emergency"]: 112</li>
+                        <li><i class="bi bi-shield-check me-2"></i>@L["CyberHelpline"]: 1930</li>
+                        <li><i class="bi bi-heart-pulse me-2"></i>@L["WomenHelpline"]: 181</li>
+                    </ul>
+                </div>
+                <div class="col-lg-3 col-md-4">
+                    <h6 class="footer-heading">@L["ContactUs"]</h6>
+                    <ul class="footer-links">
+                        <li><a asp-controller="Contact" asp-action="Index"><i class="bi bi-envelope me-2"></i>@L["ContactForm"]</a></li>
+                        <li><i class="bi bi-envelope me-2"></i>info&#64;policemitra.in</li>
+                        <li><i class="bi bi-globe me-2"></i>www.policemitra.in</li>
+                    </ul>
+                </div>
+            </div>
+            <hr class="footer-divider" />
+            <div class="d-flex flex-column flex-md-row justify-content-between align-items-center gap-2">
+                <p class="mb-0 footer-copy">
+                    &copy; @DateTime.Now.Year @L["SiteName"] — @L["AllRightsReserved"]
+                </p>
+                <p class="mb-0 footer-copy">
+                    Designed for Police Awareness &amp; Citizen Safety
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+
+    <!-- Lazy loading for images -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            document.querySelectorAll('img[data-src]').forEach(function (img) {
+                var observer = new IntersectionObserver(function (entries) {
+                    entries.forEach(function (entry) {
+                        if (entry.isIntersecting) {
+                            img.src = img.dataset.src;
+                            img.removeAttribute('data-src');
+                            observer.unobserve(img);
+                        }
+                    });
+                });
+                observer.observe(img);
+            });
+        });
+    </script>
+
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

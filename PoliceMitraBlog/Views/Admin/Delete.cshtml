@@ -1,0 +1,72 @@
+@model Post
+@inject Microsoft.Extensions.Localization.IStringLocalizer<PoliceMitraBlog.Resources.SharedResource> L
+
+@{
+    ViewData["Title"] = L["DeletePost"].Value;
+    var catClass = Model.Category?.Name switch
+    {
+        "सायबर जागरूकता" => "cyber",
+        "कायदे"           => "law",
+        "FIR मार्गदर्शन"  => "fir",
+        _                  => ""
+    };
+}
+
+<nav aria-label="breadcrumb" class="mb-3">
+    <ol class="breadcrumb">
+        <li class="breadcrumb-item"><a asp-action="Index"><i class="bi bi-speedometer2 me-1"></i>@L["Admin"]</a></li>
+        <li class="breadcrumb-item"><a asp-action="Posts">@L["AllPosts"]</a></li>
+        <li class="breadcrumb-item active" aria-current="page">@L["DeletePost"]</li>
+    </ol>
+</nav>
+
+<div class="row justify-content-center">
+    <div class="col-lg-7">
+        <div class="delete-card animate-in">
+            <div class="delete-card-header text-center">
+                <div class="mb-2">
+                    <span style="font-size: 2.5rem; color: var(--pm-red);">
+                        <i class="bi bi-exclamation-triangle-fill"></i>
+                    </span>
+                </div>
+                <h4 class="fw-bold mb-1" style="color: var(--pm-red);">@L["DeleteConfirmTitle"]</h4>
+                <p class="text-muted mb-0">@L["DeleteConfirmSubtitle"]</p>
+            </div>
+
+            <div class="p-4">
+                <div class="d-flex align-items-start gap-3 mb-3">
+                    <div class="author-avatar flex-shrink-0" style="width: 44px; height: 44px; font-size: 1.1rem;">
+                        <i class="bi bi-file-earmark-text"></i>
+                    </div>
+                    <div>
+                        <h5 class="fw-bold mb-1" style="color: var(--pm-navy);">@Model.Title</h5>
+                        <div class="d-flex gap-3 text-muted" style="font-size: 0.85rem;">
+                            <span><i class="bi bi-person me-1"></i>@Model.Author</span>
+                            <span><i class="bi bi-calendar3 me-1"></i>@Model.CreatedDate.ToString("dd MMM yyyy")</span>
+                        </div>
+                    </div>
+                </div>
+
+                <p class="text-muted mb-3" style="font-size: 0.9rem;">
+                    @(Model.Content.Length > 200 ? Model.Content[..200] + "..." : Model.Content)
+                </p>
+
+                <span class="cat-badge @catClass">@(Model.Category?.Name ?? "सामान्य")</span>
+
+                <hr class="my-3" />
+
+                <form asp-action="Delete" method="post">
+                    <input type="hidden" asp-for="Id" />
+                    <div class="d-flex gap-2 justify-content-end">
+                        <a asp-action="Posts" class="btn btn-outline-secondary">
+                            <i class="bi bi-arrow-left me-1"></i>@L["Cancel"]
+                        </a>
+                        <button type="submit" class="btn btn-danger">
+                            <i class="bi bi-trash3 me-1"></i>@L["ConfirmDelete"]
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

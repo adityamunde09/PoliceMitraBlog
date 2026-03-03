@@ -1,0 +1,14 @@
+**/.vs
+**/bin
+**/obj
+**/publish
+**/*.user
+**/*.suo
+**/Data/*.db
+**/Data/*.db-shm
+**/Data/*.db-wal
+**/Backups
+**/DataProtection-Keys
+.git
+.gitignore
+*.md

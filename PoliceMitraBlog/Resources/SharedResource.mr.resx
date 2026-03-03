@@ -1,0 +1,107 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <data name="SiteName"><value>पोलीस मित्र ब्लॉग</value></data>
+  <data name="SiteTagline"><value>Police Awareness Blog</value></data>
+  <data name="SiteDescription"><value>सायबर जागरूकता, कायदेशीर मार्गदर्शन आणि नागरिकांसाठी उपयुक्त माहिती</value></data>
+  <data name="Home"><value>मुख्यपृष्ठ</value></data>
+  <data name="CyberAwareness"><value>सायबर जागरूकता</value></data>
+  <data name="Laws"><value>कायदे</value></data>
+  <data name="FIRGuide"><value>FIR मार्गदर्शन</value></data>
+  <data name="Contact"><value>संपर्क</value></data>
+  <data name="Admin"><value>Admin</value></data>
+  <data name="Search"><value>शोधा...</value></data>
+  <data name="ReadMore"><value>वाचा</value></data>
+  <data name="BackToHome"><value>मुख्यपृष्ठावर परत जा</value></data>
+  <data name="LatestArticles"><value>नवीनतम लेख</value></data>
+  <data name="SearchResults"><value>शोध परिणाम</value></data>
+  <data name="TotalPosts"><value>एकूण पोस्ट</value></data>
+  <data name="Categories"><value>वर्ग (Categories)</value></data>
+  <data name="Authors"><value>लेखक (Authors)</value></data>
+  <data name="CyberHelpline"><value>सायबर हेल्पलाइन</value></data>
+  <data name="NoPostsFound"><value>कोणतीही पोस्ट सापडली नाही</value></data>
+  <data name="Comments"><value>प्रतिक्रिया</value></data>
+  <data name="WriteComment"><value>तुमची प्रतिक्रिया लिहा</value></data>
+  <data name="SubmitComment"><value>प्रतिक्रिया पाठवा</value></data>
+  <data name="CommentModNote"><value>Admin मंजुरीनंतर प्रतिक्रिया दिसेल.</value></data>
+  <data name="YourName"><value>तुमचे नाव</value></data>
+  <data name="YourEmail"><value>ईमेल</value></data>
+  <data name="YourComment"><value>तुमची प्रतिक्रिया लिहा...</value></data>
+  <data name="EmergencyNumbers"><value>आपत्कालीन क्रमांक</value></data>
+  <data name="Police"><value>पोलीस</value></data>
+  <data name="Emergency"><value>आपत्कालीन</value></data>
+  <data name="WomenHelpline"><value>महिला हेल्पलाइन</value></data>
+  <data name="Disclaimer"><value>अस्वीकरण</value></data>
+  <data name="DisclaimerText"><value>हा ब्लॉग केवळ माहितीच्या उद्देशाने आहे. कायदेशीर सल्ल्यासाठी कृपया जवळच्या पोलीस स्टेशनला भेट द्या किंवा वकिलांचा सल्ला घ्या.</value></data>
+  <data name="Helpline112"><value>हेल्पलाइन: 112</value></data>
+  <data name="CyberHelpline1930"><value>सायबर हेल्पलाइन: 1930</value></data>
+  <data name="MaharashtraPolice"><value>महाराष्ट्र पोलीस — नागरिक सेवा</value></data>
+  <data name="Guidance"><value>मार्गदर्शन</value></data>
+  <data name="ImportantNumbers"><value>महत्त्वाचे दूरध्वनी</value></data>
+  <data name="ContactUs"><value>संपर्क</value></data>
+  <data name="ContactForm"><value>संपर्क फॉर्म</value></data>
+  <data name="AllRightsReserved"><value>सर्व हक्क राखीव</value></data>
+  <data name="Language"><value>भाषा</value></data>
+  <data name="Marathi"><value>मराठी</value></data>
+  <data name="English"><value>English</value></data>
+  <data name="MinuteRead"><value>मिनिट वाचन</value></data>
+  <data name="AuthorInfo"><value>लेखक माहिती</value></data>
+  <data name="NoComments"><value>अजून कोणतीही प्रतिक्रिया नाही. पहिले व्हा!</value></data>
+  <data name="PageNotFound"><value>पेज सापडले नाही</value></data>
+  <data name="Sort"><value>Sort</value></data>
+  <data name="Latest"><value>Latest</value></data>
+  <data name="Oldest"><value>Oldest</value></data>
+  <data name="AdminDashboard"><value>Admin Dashboard</value></data>
+  <data name="BlogManagement"><value>ब्लॉग व्यवस्थापन पॅनेल — सर्व आकडेवारी एका ठिकाणी</value></data>
+  <data name="AllPosts"><value>सर्व पोस्ट</value></data>
+  <data name="NewPost"><value>नवीन पोस्ट</value></data>
+  <data name="RecentPosts"><value>अलीकडील पोस्ट</value></data>
+  <data name="RecentComments"><value>अलीकडील Comments</value></data>
+  <data name="PendingComments"><value>Pending Comments</value></data>
+  <data name="TotalComments"><value>एकूण Comments</value></data>
+  <data name="ViewAll"><value>सर्व पहा</value></data>
+  <data name="NoCommentsYet"><value>कोणतीही प्रतिक्रिया नाही</value></data>
+  <data name="DatabaseBackup"><value>Database Backup</value></data>
+  <data name="BackupDescription"><value>डेटाबेसचा बॅकअप डाउनलोड करा. हे .bak फाइल म्हणून सेव्ह होईल.</value></data>
+  <data name="DownloadBackup"><value>Backup डाउनलोड करा</value></data>
+  <data name="CreateNewPost"><value>नवीन पोस्ट तयार करा</value></data>
+  <data name="TitlePlaceholder"><value>पोस्टचे शीर्षक लिहा</value></data>
+  <data name="ContentPlaceholder"><value>पोस्टचा मजकूर लिहा...</value></data>
+  <data name="MetaDescPlaceholder"><value>SEO साठी संक्षिप्त वर्णन (160 अक्षरे)</value></data>
+  <data name="AuthorPlaceholder"><value>लेखकाचे नाव</value></data>
+  <data name="SelectCategory"><value>-- वर्ग निवडा --</value></data>
+  <data name="FeaturedImage"><value>Featured Image</value></data>
+  <data name="MaxFileSize"><value>Max 5 MB. JPG, PNG, WebP, GIF allowed.</value></data>
+  <data name="Publish"><value>प्रकाशित करा</value></data>
+  <data name="Cancel"><value>रद्द करा</value></data>
+  <data name="WritingTips"><value>लेखन टिप्स</value></data>
+  <data name="EditPost"><value>पोस्ट संपादित करा</value></data>
+  <data name="CurrentImage"><value>सध्याचे चित्र</value></data>
+  <data name="RemoveImage"><value>चित्र हटवा</value></data>
+  <data name="NewImageNote"><value>नवीन चित्र अपलोड केल्यास जुने बदलले जाईल.</value></data>
+  <data name="Update"><value>अपडेट करा</value></data>
+  <data name="EditNotes"><value>संपादन सूचना</value></data>
+  <data name="DeletePost"><value>पोस्ट हटवा</value></data>
+  <data name="DeleteConfirmTitle"><value>ही पोस्ट कायमची हटवायची आहे का?</value></data>
+  <data name="DeleteConfirmSubtitle"><value>ही क्रिया पूर्ववत करता येणार नाही.</value></data>
+  <data name="ConfirmDelete"><value>हो, कायमची हटवा</value></data>
+  <data name="NotFoundTitle"><value>पेज सापडले नाही</value></data>
+  <data name="NotFoundMessage"><value>तुम्ही शोधत असलेले पेज अस्तित्वात नाही किंवा हलवले गेले आहे. कृपया URL तपासा किंवा मुख्यपृष्ठावर जा.</value></data>
+  <data name="EmergencyHelp"><value>आपत्कालीन मदत</value></data>
+  <data name="PoliceHelpline"><value>पोलीस हेल्पलाइन</value></data>
+</root>

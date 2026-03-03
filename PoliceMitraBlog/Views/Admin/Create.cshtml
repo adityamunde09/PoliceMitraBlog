@@ -1,0 +1,108 @@
+@model Post
+@inject Microsoft.Extensions.Localization.IStringLocalizer<PoliceMitraBlog.Resources.SharedResource> L
+
+@{
+    ViewData["Title"] = L["CreateNewPost"].Value;
+}
+
+<nav aria-label="breadcrumb" class="mb-3">
+    <ol class="breadcrumb">
+        <li class="breadcrumb-item"><a asp-action="Index"><i class="bi bi-speedometer2 me-1"></i>@L["Admin"]</a></li>
+        <li class="breadcrumb-item"><a asp-action="Posts">@L["AllPosts"]</a></li>
+        <li class="breadcrumb-item active" aria-current="page">@L["NewPost"]</li>
+    </ol>
+</nav>
+
+<div class="row g-4">
+    <div class="col-lg-8">
+        <div class="form-card animate-in">
+            <div class="form-card-header">
+                <h4><i class="bi bi-plus-circle me-2"></i>@L["CreateNewPost"]</h4>
+            </div>
+            <div class="form-card-body">
+                <form asp-action="Create" method="post" enctype="multipart/form-data">
+                    <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+                    <div class="mb-3">
+                        <label asp-for="Title" class="form-label fw-semibold"></label>
+                        <input asp-for="Title" class="form-control" placeholder="@L["TitlePlaceholder"]" />
+                        <span asp-validation-for="Title" class="text-danger small"></span>
+                    </div>
+
+                    <div class="mb-3">
+                        <label asp-for="Content" class="form-label fw-semibold"></label>
+                        <textarea asp-for="Content" id="tinymce-editor" class="form-control" rows="12" placeholder="@L["ContentPlaceholder"]"></textarea>
+                        <span asp-validation-for="Content" class="text-danger small"></span>
+                    </div>
+
+                    <div class="mb-3">
+                        <label asp-for="MetaDescription" class="form-label fw-semibold"></label>
+                        <textarea asp-for="MetaDescription" class="form-control" rows="2" placeholder="@L["MetaDescPlaceholder"]"></textarea>
+                    </div>
+
+                    <div class="row g-3">
+                        <div class="col-md-6">
+                            <label asp-for="Author" class="form-label fw-semibold"></label>
+                            <input asp-for="Author" class="form-control" placeholder="@L["AuthorPlaceholder"]" />
+                            <span asp-validation-for="Author" class="text-danger small"></span>
+                        </div>
+                        <div class="col-md-6">
+                            <label asp-for="CategoryId" class="form-label fw-semibold"></label>
+                            <select asp-for="CategoryId" asp-items="@(ViewBag.Categories as SelectList)" class="form-select">
+                                <option value="">@L["SelectCategory"]</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="mb-3 mt-3">
+                        <label class="form-label fw-semibold">
+                            <i class="bi bi-image me-1"></i>@L["FeaturedImage"]
+                        </label>
+                        <input type="file" name="featuredImage" class="form-control" accept=".jpg,.jpeg,.png,.webp,.gif" />
+                        <small class="text-muted">@L["MaxFileSize"]</small>
+                    </div>
+
+                    <hr class="my-4" />
+
+                    <div class="d-flex gap-2">
+                        <button type="submit" class="btn btn-primary">
+                            <i class="bi bi-check-circle me-1"></i>@L["Publish"]
+                        </button>
+                        <a asp-action="Posts" class="btn btn-outline-secondary">
+                            <i class="bi bi-x-lg me-1"></i>@L["Cancel"]
+                        </a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-lg-4">
+        <div class="tips-card animate-in">
+            <h6><i class="bi bi-lightbulb me-1"></i>@L["WritingTips"]</h6>
+            <ul>
+                <li>शीर्षक छोटे आणि स्पष्ट ठेवा</li>
+                <li>मराठी आणि इंग्रजी शब्दांचा योग्य मिश्रण वापरा</li>
+                <li>कायदेशीर कलमांचे संदर्भ द्या</li>
+                <li>नागरिकांसाठी सोप्या भाषेत लिहा</li>
+                <li>महत्त्वाचे हेल्पलाइन नंबर समाविष्ट करा</li>
+                <li>Featured Image जोडल्यास पोस्ट अधिक आकर्षक दिसते</li>
+            </ul>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{ await Html.RenderPartialAsync("_ValidationScriptsPartial"); }
+    <script src="https://cdn.tiny.cloud/1/no-api-key/tinymce/6/tinymce.min.js" referrerpolicy="origin"></script>
+    <script>
+        tinymce.init({
+            selector: '#tinymce-editor',
+            plugins: 'lists link image table code wordcount',
+            toolbar: 'undo redo | blocks | bold italic underline | alignleft aligncenter alignright | bullist numlist | link image table | code',
+            menubar: false,
+            height: 400,
+            content_style: 'body { font-family: "Noto Sans Devanagari", sans-serif; font-size: 15px; }'
+        });
+    </script>
+}

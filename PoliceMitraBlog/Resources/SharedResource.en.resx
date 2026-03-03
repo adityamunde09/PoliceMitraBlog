@@ -1,0 +1,107 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <data name="SiteName"><value>Police Mitra Blog</value></data>
+  <data name="SiteTagline"><value>Police Awareness Blog</value></data>
+  <data name="SiteDescription"><value>Cyber awareness, legal guidance, and useful information for citizens</value></data>
+  <data name="Home"><value>Home</value></data>
+  <data name="CyberAwareness"><value>Cyber Awareness</value></data>
+  <data name="Laws"><value>Laws</value></data>
+  <data name="FIRGuide"><value>FIR Guide</value></data>
+  <data name="Contact"><value>Contact</value></data>
+  <data name="Admin"><value>Admin</value></data>
+  <data name="Search"><value>Search...</value></data>
+  <data name="ReadMore"><value>Read More</value></data>
+  <data name="BackToHome"><value>Back to Home</value></data>
+  <data name="LatestArticles"><value>Latest Articles</value></data>
+  <data name="SearchResults"><value>Search Results</value></data>
+  <data name="TotalPosts"><value>Total Posts</value></data>
+  <data name="Categories"><value>Categories</value></data>
+  <data name="Authors"><value>Authors</value></data>
+  <data name="CyberHelpline"><value>Cyber Helpline</value></data>
+  <data name="NoPostsFound"><value>No posts found</value></data>
+  <data name="Comments"><value>Comments</value></data>
+  <data name="WriteComment"><value>Write your comment</value></data>
+  <data name="SubmitComment"><value>Submit Comment</value></data>
+  <data name="CommentModNote"><value>Comments are shown after admin approval.</value></data>
+  <data name="YourName"><value>Your Name</value></data>
+  <data name="YourEmail"><value>Email</value></data>
+  <data name="YourComment"><value>Write your comment...</value></data>
+  <data name="EmergencyNumbers"><value>Emergency Numbers</value></data>
+  <data name="Police"><value>Police</value></data>
+  <data name="Emergency"><value>Emergency</value></data>
+  <data name="WomenHelpline"><value>Women Helpline</value></data>
+  <data name="Disclaimer"><value>Disclaimer</value></data>
+  <data name="DisclaimerText"><value>This blog is for informational purposes only. For legal advice, please visit your nearest police station or consult a lawyer.</value></data>
+  <data name="Helpline112"><value>Helpline: 112</value></data>
+  <data name="CyberHelpline1930"><value>Cyber Helpline: 1930</value></data>
+  <data name="MaharashtraPolice"><value>Maharashtra Police — Citizen Service</value></data>
+  <data name="Guidance"><value>Guidance</value></data>
+  <data name="ImportantNumbers"><value>Important Numbers</value></data>
+  <data name="ContactUs"><value>Contact Us</value></data>
+  <data name="ContactForm"><value>Contact Form</value></data>
+  <data name="AllRightsReserved"><value>All Rights Reserved</value></data>
+  <data name="Language"><value>Language</value></data>
+  <data name="Marathi"><value>मराठी</value></data>
+  <data name="English"><value>English</value></data>
+  <data name="MinuteRead"><value>min read</value></data>
+  <data name="AuthorInfo"><value>Author Info</value></data>
+  <data name="NoComments"><value>No comments yet. Be the first!</value></data>
+  <data name="PageNotFound"><value>Page Not Found</value></data>
+  <data name="Sort"><value>Sort</value></data>
+  <data name="Latest"><value>Latest</value></data>
+  <data name="Oldest"><value>Oldest</value></data>
+  <data name="AdminDashboard"><value>Admin Dashboard</value></data>
+  <data name="BlogManagement"><value>Blog management panel — all statistics at one place</value></data>
+  <data name="AllPosts"><value>All Posts</value></data>
+  <data name="NewPost"><value>New Post</value></data>
+  <data name="RecentPosts"><value>Recent Posts</value></data>
+  <data name="RecentComments"><value>Recent Comments</value></data>
+  <data name="PendingComments"><value>Pending Comments</value></data>
+  <data name="TotalComments"><value>Total Comments</value></data>
+  <data name="ViewAll"><value>View All</value></data>
+  <data name="NoCommentsYet"><value>No comments yet</value></data>
+  <data name="DatabaseBackup"><value>Database Backup</value></data>
+  <data name="BackupDescription"><value>Download a backup of the database. It will be saved as a .bak file.</value></data>
+  <data name="DownloadBackup"><value>Download Backup</value></data>
+  <data name="CreateNewPost"><value>Create New Post</value></data>
+  <data name="TitlePlaceholder"><value>Enter post title</value></data>
+  <data name="ContentPlaceholder"><value>Write post content...</value></data>
+  <data name="MetaDescPlaceholder"><value>Short description for SEO (160 characters)</value></data>
+  <data name="AuthorPlaceholder"><value>Author name</value></data>
+  <data name="SelectCategory"><value>-- Select Category --</value></data>
+  <data name="FeaturedImage"><value>Featured Image</value></data>
+  <data name="MaxFileSize"><value>Max 5 MB. JPG, PNG, WebP, GIF allowed.</value></data>
+  <data name="Publish"><value>Publish</value></data>
+  <data name="Cancel"><value>Cancel</value></data>
+  <data name="WritingTips"><value>Writing Tips</value></data>
+  <data name="EditPost"><value>Edit Post</value></data>
+  <data name="CurrentImage"><value>Current image</value></data>
+  <data name="RemoveImage"><value>Remove image</value></data>
+  <data name="NewImageNote"><value>Uploading a new image will replace the old one.</value></data>
+  <data name="Update"><value>Update</value></data>
+  <data name="EditNotes"><value>Edit Notes</value></data>
+  <data name="DeletePost"><value>Delete Post</value></data>
+  <data name="DeleteConfirmTitle"><value>Are you sure you want to permanently delete this post?</value></data>
+  <data name="DeleteConfirmSubtitle"><value>This action cannot be undone.</value></data>
+  <data name="ConfirmDelete"><value>Yes, delete permanently</value></data>
+  <data name="NotFoundTitle"><value>Page Not Found</value></data>
+  <data name="NotFoundMessage"><value>The page you are looking for does not exist or has been moved. Please check the URL or go to the home page.</value></data>
+  <data name="EmergencyHelp"><value>Emergency Help</value></data>
+  <data name="PoliceHelpline"><value>Police Helpline</value></data>
+</root>

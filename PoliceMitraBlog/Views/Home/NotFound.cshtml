@@ -1,0 +1,32 @@
+@inject Microsoft.Extensions.Localization.IStringLocalizer<PoliceMitraBlog.Resources.SharedResource> L
+
+@{
+    ViewData["Title"] = L["NotFoundTitle"].Value + " — 404";
+}
+
+<div class="text-center py-5 animate-in">
+    <div class="mb-4">
+        <span style="font-size: 6rem; color: var(--pm-blue); opacity: 0.3;">
+            <i class="bi bi-shield-exclamation"></i>
+        </span>
+    </div>
+    <h1 class="display-4 fw-bold" style="color: var(--pm-navy);">404</h1>
+    <h3 class="text-muted mb-3">@L["NotFoundTitle"]</h3>
+    <p class="text-muted mb-4" style="max-width: 500px; margin: 0 auto;">
+        @L["NotFoundMessage"]
+    </p>
+    <div class="d-flex justify-content-center gap-3">
+        <a asp-controller="Home" asp-action="Index" class="btn btn-primary btn-lg">
+            <i class="bi bi-house me-1"></i>@L["Home"]
+        </a>
+        <a asp-controller="Contact" asp-action="Index" class="btn btn-outline-secondary btn-lg">
+            <i class="bi bi-envelope me-1"></i>@L["ContactUs"]
+        </a>
+    </div>
+
+    <div class="mt-5 p-4 rounded-3" style="background: var(--pm-bg); max-width: 500px; margin: 0 auto;">
+        <h6 class="fw-bold mb-3"><i class="bi bi-telephone-fill text-danger me-2"></i>@L["EmergencyHelp"]</h6>
+        <p class="mb-1"><strong>@L["PoliceHelpline"]:</strong> 100 / 112</p>
+        <p class="mb-0"><strong>@L["CyberHelpline"]:</strong> 1930</p>
+    </div>
+</div>

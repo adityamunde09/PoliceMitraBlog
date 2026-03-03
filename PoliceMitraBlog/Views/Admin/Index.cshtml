@@ -1,0 +1,174 @@
+@model AdminDashboardViewModel
+@inject Microsoft.Extensions.Localization.IStringLocalizer<PoliceMitraBlog.Resources.SharedResource> L
+
+@{
+    ViewData["Title"] = L["Admin"].Value + " Dashboard";
+}
+
+<!-- Dashboard Header -->
+<div class="admin-header animate-in">
+    <div class="d-flex flex-column flex-md-row justify-content-between align-items-start align-items-md-center gap-3">
+        <div>
+            <h2 class="fw-bold mb-1"><i class="bi bi-speedometer2 me-2"></i>@L["AdminDashboard"]</h2>
+            <p class="mb-0 opacity-75">@L["BlogManagement"]</p>
+        </div>
+        <div class="d-flex gap-2 flex-wrap">
+            <a asp-action="Posts" class="btn btn-outline-light">
+                <i class="bi bi-file-earmark-text me-1"></i>@L["AllPosts"]
+            </a>
+            <a asp-controller="Category" asp-action="Index" class="btn btn-outline-light">
+                <i class="bi bi-bookmark-star me-1"></i>@L["Categories"]
+            </a>
+            <a asp-controller="Comment" asp-action="Moderate" class="btn btn-outline-light">
+                <i class="bi bi-chat-dots me-1"></i>@L["Comments"]
+                @if (Model.PendingComments > 0)
+                {
+                    <span class="badge bg-warning text-dark ms-1">@Model.PendingComments</span>
+                }
+            </a>
+            <a asp-action="Create" class="btn btn-success">
+                <i class="bi bi-plus-circle me-1"></i>@L["NewPost"]
+            </a>
+        </div>
+    </div>
+</div>
+
+@if (TempData["BackupError"] is string backupErr)
+{
+    <div class="alert alert-danger animate-in">
+        <i class="bi bi-exclamation-triangle me-1"></i>@backupErr
+    </div>
+}
+
+<!-- Stats Row -->
+<div class="row g-3 mb-4">
+    <div class="col-md-3 col-6">
+        <div class="admin-stat animate-in">
+            <div class="stat-icon" style="background: rgba(37,99,235,.1); color: var(--pm-blue);">
+                <i class="bi bi-file-earmark-text"></i>
+            </div>
+            <div class="stat-number">@Model.TotalPosts</div>
+            <div class="stat-label">@L["TotalPosts"]</div>
+        </div>
+    </div>
+    <div class="col-md-3 col-6">
+        <div class="admin-stat animate-in">
+            <div class="stat-icon" style="background: rgba(245,158,11,.1); color: var(--pm-gold);">
+                <i class="bi bi-bookmark"></i>
+            </div>
+            <div class="stat-number">@Model.TotalCategories</div>
+            <div class="stat-label">@L["Categories"]</div>
+        </div>
+    </div>
+    <div class="col-md-3 col-6">
+        <div class="admin-stat animate-in">
+            <div class="stat-icon" style="background: rgba(13,148,136,.1); color: var(--pm-teal);">
+                <i class="bi bi-chat-dots"></i>
+            </div>
+            <div class="stat-number">@Model.TotalComments</div>
+            <div class="stat-label">@L["TotalComments"]</div>
+        </div>
+    </div>
+    <div class="col-md-3 col-6">
+        <div class="admin-stat animate-in">
+            <div class="stat-icon" style="background: rgba(220,38,38,.1); color: var(--pm-red);">
+                <i class="bi bi-hourglass-split"></i>
+            </div>
+            <div class="stat-number">@Model.PendingComments</div>
+            <div class="stat-label">@L["PendingComments"]</div>
+        </div>
+    </div>
+</div>
+
+<div class="row g-4">
+    <!-- Recent Posts -->
+    <div class="col-lg-7">
+        <div class="table-pro animate-in">
+            <div class="p-3 border-bottom d-flex justify-content-between align-items-center">
+                <h5 class="fw-bold mb-0"><i class="bi bi-clock-history me-2"></i>@L["RecentPosts"]</h5>
+                <a asp-action="Posts" class="btn btn-sm btn-outline-primary">@L["ViewAll"]</a>
+            </div>
+            <table class="table table-hover mb-0">
+                <thead>
+                    <tr>
+                        <th>शीर्षक</th>
+                        <th>वर्ग</th>
+                        <th>तारीख</th>
+                        <th style="width: 80px;">Edit</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var post in Model.RecentPosts)
+                    {
+                        <tr>
+                            <td class="fw-semibold">@post.Title</td>
+                            <td><span class="cat-badge">@(post.Category?.Name ?? "—")</span></td>
+                            <td class="small">@post.CreatedDate.ToString("dd MMM")</td>
+                            <td>
+                                <a asp-action="Edit" asp-route-id="@post.Id" class="btn btn-sm btn-warning">
+                                    <i class="bi bi-pencil-square"></i>
+                                </a>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- Recent Comments + Backup -->
+    <div class="col-lg-5">
+        <div class="table-pro animate-in mb-4">
+            <div class="p-3 border-bottom d-flex justify-content-between align-items-center">
+                <h5 class="fw-bold mb-0"><i class="bi bi-chat-dots me-2"></i>@L["RecentComments"]</h5>
+                <a asp-controller="Comment" asp-action="Moderate" class="btn btn-sm btn-outline-primary">@L["ViewAll"]</a>
+            </div>
+            @if (Model.RecentComments.Any())
+            {
+                <div class="p-3">
+                    @foreach (var c in Model.RecentComments)
+                    {
+                        <div class="d-flex gap-2 mb-3 pb-2 border-bottom">
+                            <div class="author-avatar flex-shrink-0" style="width: 32px; height: 32px; font-size: 0.8rem;">
+                                <i class="bi bi-person-fill"></i>
+                            </div>
+                            <div style="font-size: 0.85rem;">
+                                <div class="fw-semibold">
+                                    @c.Name
+                                    @if (!c.IsApproved)
+                                    {
+                                        <span class="badge bg-warning text-dark ms-1" style="font-size: 0.65rem;">Pending</span>
+                                    }
+                                </div>
+                                <div class="text-muted">@(c.CommentText.Length > 60 ? c.CommentText[..60] + "..." : c.CommentText)</div>
+                                <div class="text-muted small mt-1">
+                                    <i class="bi bi-arrow-return-right me-1"></i>@(c.Post?.Title ?? "—") · @c.CreatedDate.ToString("dd MMM")
+                                </div>
+                            </div>
+                        </div>
+                    }
+                </div>
+            }
+            else
+            {
+                <div class="p-3 text-muted text-center">@L["NoCommentsYet"]</div>
+            }
+        </div>
+
+        <!-- Backup Button -->
+        @if (User.IsInRole("Admin"))
+        {
+            <div class="tips-card animate-in">
+                <h6><i class="bi bi-database me-1"></i>@L["DatabaseBackup"]</h6>
+                <p style="font-size: 0.85rem;" class="mb-3">
+                    @L["BackupDescription"]
+                </p>
+                <form asp-controller="Backup" asp-action="CreateBackup" method="post">
+                    <button type="submit" class="btn btn-outline-primary btn-sm w-100">
+                        <i class="bi bi-download me-1"></i>@L["DownloadBackup"]
+                    </button>
+                </form>
+            </div>
+        }
+    </div>
+</div>

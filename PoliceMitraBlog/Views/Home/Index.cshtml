@@ -1,0 +1,185 @@
+﻿@model BlogListViewModel
+@inject Microsoft.Extensions.Localization.IStringLocalizer<PoliceMitraBlog.Resources.SharedResource> L
+
+@{
+    ViewData["Title"] = L["Home"].Value;
+    var isSearching = !string.IsNullOrWhiteSpace(Model.SearchQuery);
+}
+
+@if (!isSearching)
+{
+    <!-- Hero Section -->
+    <section class="hero-section animate-in">
+        <span class="hero-badge mb-3">
+            <i class="bi bi-shield-check me-1"></i> @L["SiteTagline"]
+        </span>
+        <h1>@L["SiteName"]</h1>
+        <p class="lead mt-2 mb-0">
+            @L["SiteDescription"]
+        </p>
+    </section>
+
+    <!-- Stats -->
+    <div class="stats-bar animate-in">
+        <div class="stat-card">
+            <div class="stat-number">@Model.TotalCount</div>
+            <div class="stat-label"><i class="bi bi-file-earmark-text me-1"></i>@L["TotalPosts"]</div>
+        </div>
+        <div class="stat-card gold">
+            <div class="stat-number">@Model.Posts.Select(p => p.Category?.Name).Distinct().Count()</div>
+            <div class="stat-label"><i class="bi bi-bookmark me-1"></i>@L["Categories"]</div>
+        </div>
+        <div class="stat-card teal">
+            <div class="stat-number">@Model.Posts.Select(p => p.Author).Distinct().Count()</div>
+            <div class="stat-label"><i class="bi bi-people me-1"></i>@L["Authors"]</div>
+        </div>
+        <div class="stat-card red">
+            <div class="stat-number">1930</div>
+            <div class="stat-label"><i class="bi bi-telephone me-1"></i>@L["CyberHelpline"]</div>
+        </div>
+    </div>
+}
+
+@if (isSearching)
+{
+    <div class="alert alert-search d-flex align-items-center gap-2 mb-4 animate-in">
+        <i class="bi bi-search fs-5"></i>
+        <div>
+            "<strong>@Model.SearchQuery</strong>" — @L["SearchResults"]: <strong>@Model.TotalCount</strong>
+        </div>
+        <a asp-action="Index" class="btn btn-sm btn-outline-primary ms-auto">
+            <i class="bi bi-x-lg me-1"></i>✕
+        </a>
+    </div>
+}
+
+<!-- Sort + Heading Row -->
+<div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3">
+    <h3 class="section-heading mb-0">
+        <i class="bi bi-journal-richtext me-2"></i>@(isSearching ? L["SearchResults"] : L["LatestArticles"])
+    </h3>
+    <div class="d-flex align-items-center gap-2">
+        <label class="text-muted small mb-0">@L["Sort"]:</label>
+        <a asp-action="Index"
+           asp-route-searchQuery="@Model.SearchQuery"
+           asp-route-sort="latest"
+           asp-route-page="1"
+           class="btn btn-sm @(Model.SortOrder == "latest" ? "btn-primary" : "btn-outline-secondary")">
+            <i class="bi bi-arrow-down me-1"></i>@L["Latest"]
+        </a>
+        <a asp-action="Index"
+           asp-route-searchQuery="@Model.SearchQuery"
+           asp-route-sort="oldest"
+           asp-route-page="1"
+           class="btn btn-sm @(Model.SortOrder == "oldest" ? "btn-primary" : "btn-outline-secondary")">
+            <i class="bi bi-arrow-up me-1"></i>@L["Oldest"]
+        </a>
+    </div>
+</div>
+
+<!-- Blog Posts -->
+<div class="row g-4">
+    @foreach (var post in Model.Posts)
+    {
+        var catClass = post.Category?.Name switch
+        {
+            "सायबर जागरूकता" => "cyber",
+            "कायदे"           => "law",
+            "FIR मार्गदर्शन"  => "fir",
+            _                  => ""
+        };
+
+        <div class="col-lg-4 col-md-6 animate-in">
+            <div class="blog-card">
+                @if (!string.IsNullOrWhiteSpace(post.ImagePath))
+                {
+                    <img src="@post.ImagePath" alt="@post.Title" class="blog-card-img" loading="lazy" />
+                }
+                else
+                {
+                    <div class="card-accent"></div>
+                }
+                <div class="card-body">
+                    <span class="cat-badge @catClass mb-3">
+                        @(post.Category?.Name ?? "सामान्य")
+                    </span>
+                    <h5 class="card-title">@post.Title</h5>
+                    <p class="card-excerpt">
+                        @(post.Content.Length > 120 ? post.Content[..120] + "..." : post.Content)
+                    </p>
+                </div>
+                <div class="card-meta d-flex justify-content-between align-items-center">
+                    <span>
+                        <i class="bi bi-person me-1"></i>@post.Author
+                        <span class="mx-1">·</span>
+                        <i class="bi bi-calendar3 me-1"></i>@post.CreatedDate.ToString("dd MMM yyyy")
+                    </span>
+                    @if (!string.IsNullOrWhiteSpace(post.Slug))
+                    {
+                        <a href="@Url.RouteUrl("blog-post", new { slug = post.Slug })" class="btn btn-sm btn-primary">
+                            @L["ReadMore"] <i class="bi bi-arrow-right ms-1"></i>
+                        </a>
+                    }
+                    else
+                    {
+                        <a asp-action="Details" asp-route-id="@post.Id" class="btn btn-sm btn-primary">
+                            @L["ReadMore"] <i class="bi bi-arrow-right ms-1"></i>
+                        </a>
+                    }
+                </div>
+            </div>
+        </div>
+    }
+</div>
+
+@if (!Model.Posts.Any())
+{
+    <div class="empty-state animate-in">
+        <div class="empty-state-icon">
+            <i class="bi bi-journal-x"></i>
+        </div>
+        <h4 class="text-muted mb-2">@L["NoPostsFound"]</h4>
+        <a asp-action="Index" class="btn btn-primary">
+            <i class="bi bi-house me-1"></i>@L["Home"]
+        </a>
+    </div>
+}
+
+<!-- Pagination -->
+@if (Model.TotalPages > 1)
+{
+    <nav aria-label="Page navigation" class="mt-4">
+        <ul class="pagination justify-content-center">
+            <li class="page-item @(Model.HasPreviousPage ? "" : "disabled")">
+                <a class="page-link" asp-action="Index"
+                   asp-route-searchQuery="@Model.SearchQuery"
+                   asp-route-sort="@Model.SortOrder"
+                   asp-route-page="@(Model.CurrentPage - 1)">
+                    <i class="bi bi-chevron-left"></i>
+                </a>
+            </li>
+
+            @for (var i = 1; i <= Model.TotalPages; i++)
+            {
+                <li class="page-item @(i == Model.CurrentPage ? "active" : "")">
+                    <a class="page-link" asp-action="Index"
+                       asp-route-searchQuery="@Model.SearchQuery"
+                       asp-route-sort="@Model.SortOrder"
+                       asp-route-page="@i">@i</a>
+                </li>
+            }
+
+            <li class="page-item @(Model.HasNextPage ? "" : "disabled")">
+                <a class="page-link" asp-action="Index"
+                   asp-route-searchQuery="@Model.SearchQuery"
+                   asp-route-sort="@Model.SortOrder"
+                   asp-route-page="@(Model.CurrentPage + 1)">
+                    <i class="bi bi-chevron-right"></i>
+                </a>
+            </li>
+        </ul>
+        <p class="text-center text-muted small">
+            पेज @Model.CurrentPage / @Model.TotalPages (एकूण @Model.TotalCount पोस्ट)
+        </p>
+    </nav>
+}
